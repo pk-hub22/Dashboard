@@ -328,57 +328,58 @@
         <main>
             <div id="itemCount" class="info-text mb-10 tracking-[0.2em]"></div>
             <div class="nft-grid" id="dashboardGrid"></div>
+            <p class="info-text mt-8"></a></p>
         </main>
     </div>
 
     <script>
         // ข้อมูลชุดเดิมที่คุณส่งมาทั้งหมด
         const dashboards = [
-            { name: "Drip Coffee", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-mOoyvLISs98asAdPdQUhTac4S9Q1M9.png", link: "https://lookerstudio.google.com/reporting/448b7b2d-e14e-43c7-9888-283caf80ff7b", cat: "FSE" },
-            { name: "Fried Food", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-1Dl7jHKSCiA1Ez3RTcZwJaJkTCqtH5.png", link: "https://lookerstudio.google.com/reporting/01d65115-314c-447e-81e8-c8e2af676a45", cat: "FSE" },
-            { name: "All Tea", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-XOnrXjR0Ndf7NA9w5x64IPk0RHgpNF.png", link: "https://lookerstudio.google.com/reporting/5211caf1-5913-4379-859c-0d2c5014187a", cat: "FSE" },
-            { name: "French Bread", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-j09SjN7IVQChRChhcG4DQd2XX9D6NP.png", link: "https://lookerstudio.google.com/reporting/3f347c4f-6106-4cc9-be2a-84dab11d0772/page/p_fmw4hgzvrd", cat: "FSE" },
-            { name: "All Zapp", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-XTg4xgOgWuf4eDypKYKaGr1Sork67c.png", link: "https://lookerstudio.google.com/reporting/485f9072-6899-4698-a9e1-7abfd53e307b/page/p_fmw4hgzvrd", cat: "FSE" },
-            { name: "Suki Cup", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-NLrIRa8dkKTGFrmmVD65dRmyISi2De.png", link: "https://lookerstudio.google.com/reporting/569ef9c7-d60c-4d22-855e-6b0299a4c942/page/p_fmw4hgzvrd", cat: "FSE" },
-            { name: "Gaggia", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-u1weJfn0wFuPr9VJ0wUijZy2DVdtph.png", link: "https://lookerstudio.google.com/reporting/e679ba5d-e517-4464-b621-f2a2b2ced9cc", cat: "FSE" },
-            { name: "TMD Fried", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-odVnLFkrL5eGiSzOAkNOacimjB4f3H.png", link: "https://datastudio.google.com/reporting/703f8615-5d20-4d31-940a-2ae8870b43bf", cat: "FSE" },
-            { name: "Go Pan", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-5uNyuXhguJ0zClCmxQxpFJEkfD6upw.png", link: "https://lookerstudio.google.com/reporting/f725f9ba-595c-4049-bc8d-46b605bbd286/page/p_02ibc9b58c", cat: "P_Yui" },
-            { name: "Go Pizza", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-BzDI4uzt2LYSK3YP9UguQDZrOZmC8X.png", link: "https://lookerstudio.google.com/reporting/ebef5dec-9199-4461-91e5-dc4c034895f7/page/p_02ibc9b58c", cat: "P_Yui" },
-            { name: "Uoriki", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-9CY8eypBeC0cXG0brbuA5jv4yGvu2n.png", link: "https://lookerstudio.google.com/reporting/e4b5c380-9403-4e1c-852e-9c50debb1883/page/p_fmw4hgzvrd", cat: "P_Yui" },
-            { name: "ThaiLaos", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-yDyPpfDpoCbHUQMnDj7RLQcsc8YKcH.png", link: "https://lookerstudio.google.com/u/0/reporting/4131dc0b-814c-4c6f-baa5-8b01d3bdfbce/page/tMQtF", cat: "LSM" },
-            { name: "GQ Easy", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-WwjASoY0i0QwhEgRJ7Qiu5Eg3KC7Jl.png", link: "https://lookerstudio.google.com/reporting/bf4d91e9-7971-4422-b866-b1b1a4566274", cat: "LSM" },
-            { name: "หลุมข้าง Vault", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-3VvT5beQ7zVUeXuJIptK5lCq8kMkXp.png", link: "https://lookerstudio.google.com/reporting/150b8a3f-7ea0-4bab-9053-c734508b0d64", cat: "LSM" },
-            { name: "Snackup & Choco", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-2UkNn8PKfxn4UzkVOzdqy1rzEieL7i.png", link: "https://lookerstudio.google.com/reporting/a8c1ea56-c535-44c0-a96f-15865ba20648", cat: "MER" },
-            { name: "ChocoClub", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-7A67shmAxn3I6JFLINSfPdOc1q6LzB.png", link: "https://datastudio.google.com/reporting/2c1ebbd5-9608-4d0c-bf43-a20d0b198ff1", cat: "MER" },
-            { name: "FullShelfOil", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-Lk66oBYaXEGrhyuoJJjZVDsIg8VxiX.png", link: "https://lookerstudio.google.com/reporting/9420abbb-5f06-4bda-a224-6ab8a4b63955", cat: "LSM" },
-            { name: "Missing AGC AC", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-rYQA0MBt7kN6Ap9xch2dYMInv4FzEX.png", link: "https://lookerstudio.google.com/reporting/6f22ff24-bcc7-4d4e-9b67-c1ba0d93b672", cat: "LSM" },
-            { name: "Store Tour", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-DumK8ISkd9UvCLE6rmGFPz31M62DtG.png", link: "https://lookerstudio.google.com/reporting/252966f0-9153-4e35-9ed6-ba134ae984ad", cat: "LSM" },
-            { name: "Missing All Project", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-pk94B3wBKVazOR9nDDoxJibcQb7hzC.png", link: "https://lookerstudio.google.com/reporting/de4036b8-270f-4b2b-9665-b26fca19adfc", cat: "LSM" },
-            { name: "[UB] Opentype", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-ebvFjqXzkNdcNfusfKPU09W8DBFAfR.png", link: "https://lookerstudio.google.com/reporting/e286221c-59c8-4b7f-ad2f-8e925a0c7cf5", cat: "LSM" },
-            { name: "[CM] Cheese", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-8ysCNWCXSEUz8gev3IoCnzMXrG4Dgv.png", link: "https://lookerstudio.google.com/u/0/reporting/d81e0aa4-ab21-4797-ad66-4100d565da1b/page/p_fmw4hgzvrd", cat: "LSM" },
-            { name: "[RSL] Salad", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-74oYOPyKkvUqLR9mTaRm8ab1n8FXJj.png", link: "https://lookerstudio.google.com/reporting/3b9d2ae9-725b-40b4-b529-cc891fb74332", cat: "LSM" },
-            { name: "All Care Pharmacy", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-EWzLw8UPh4h9q6ZqOps6cSB3mK9Km3.png", link: "https://lookerstudio.google.com/reporting/90b1245a-a10b-4608-ac20-a4dcf5ea6267", cat: "Project" },
-            { name: "All Care", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-0EumVwFuSrcJSbTbqi6NGpq8ddFGKB.png", link: "https://lookerstudio.google.com/reporting/7cb004e2-0eb4-4696-a621-b050426578dc/page/p_ssu0nzv2md", cat: "Project" },
-            { name: "All Select", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-Sj5hiu4C8D7y1eyzqCCYIc1SW8R4D3.png", link: "https://lookerstudio.google.com/reporting/f6724a5f-2eb1-407b-b824-b4ad9dac4503", cat: "Project" },
-            { name: "All Supreme", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-bANEcyBX0BooEjdglLGq5C1daSHd48.png", link: "https://lookerstudio.google.com/reporting/07f709ce-2733-413f-9052-e62da5a12280/page/p_jkas8ewjld", cat: "Project" },
-            { name: "Happy Pet", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-YXDHNtGHmuIYVUpDDrH3GBHMqKQB4c.png", link: "https://lookerstudio.google.com/reporting/b9a4ed87-8c67-49a9-a4c6-57502a33d138/page/X0YfD", cat: "Project" },
-            { name: "Mom & Kids", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-MSKYQPyjJlVazzoB0biPJTXKccgumv.png", link: "https://lookerstudio.google.com/reporting/2146509c-c96a-4e7f-82cc-8d57f8225639", cat: "Project" },
-            { name: "Saving/LinkPack", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-cfG5HFRLtZ568wRFDk8NRn7hzW00fY.png", link: "https://lookerstudio.google.com/reporting/30dec1be-2878-467e-a034-bd2351b9a571", cat: "Project" },
-            { name: "LSM_Sale", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-ZR7D9Z8Kfq0h91P6QmZHlXkZfP6AVK.png", link: "https://lookerstudio.google.com/reporting/1b10eb4a-41bc-4729-ad70-ac1d9eade6bb/page/p_b0245nd5kd", cat: "Tools" },
-            { name: "Searching", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-52p9Ub8JEM1ahgmDoRazWouxX7h1DZ.png", link: "https://lookerstudio.google.com/reporting/b22458d3-8f6c-4633-8c29-a461cde8abcf/page/g8eAF", cat: "Tools" },
-            { name: "Adhoc Missing", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-fM7TQCU6bF06x2SqC3cYBSlhaYgjL2.png", link: "https://lookerstudio.google.com/reporting/6cc0284d-39e5-4bf7-91b9-4ae0e810e416/page/p_i20dh0iomd", cat: "Tools" },
-            { name: "Adhoc PMA 33", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-YVYDh5ken27Co8yX09kdpYXh3ofeTb.png", link: "https://datastudio.google.com/reporting/1b81024b-8657-4937-8016-4331188d1179", cat: "MER" },
-            { name: "Adhoc PMA 34", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-UE7CaNiod5XClGuc4RleLgUlA15zzG.png", link: "https://datastudio.google.com/reporting/c9323d71-91f0-4141-98a4-30aee9df52f6", cat: "MER" },
-            { name: "Samyang", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-9S0W0yCTSZyslsCIXFz8Ksd0FAz3Ai.png", link: "https://datastudio.google.com/reporting/9f935d9a-9258-46d0-aeee-de6ae8d2af64", cat: "MER" },
-            { name: "[UAT] Samyang", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-9S0W0yCTSZyslsCIXFz8Ksd0FAz3Ai.png", link: "https://datastudio.google.com/reporting/0b593979-f62b-43a0-84b5-4d7a0ce1b03c", cat: "MER" },
-            { name: "ToyCloth", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-DtcTRk4wBBSvdlkhnqeRw6be55oQGK.png", link: "https://datastudio.google.com/reporting/cfacad52-9e40-4d33-a4f4-e840538179f3", cat: "MER" },
-            { name: "Asian Delight", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-omkol8x8aF3MUeoZsJqfJbqtG8VTwe.png", link: "https://datastudio.google.com/reporting/d503af74-d58d-4df2-80af-7dba0975e731", cat: "LSM" },
-            { name: "Side Project", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-fCLp3Wy6HgKH75n2ANT3PMoxLrFd7K.png", link: "https://datastudio.google.com/reporting/d4cbbeff-1df8-4b5f-bead-8d67cc0a2d7e", cat: "Project" },
-            { name: "Cheese Premium", img: "https://thiings-assets.com/i/DwZvh2ViaAwYePfylEHEjxiAI0mZWw/1000.avif", link: "https://datastudio.google.com/reporting/b25dc5d5-75eb-4e37-b4d9-16d2068c93c2", cat: "LSM" },
-            { name: "[CM] Cookie", img: "https://lftz25oez4aqbxpq.public.blob.vercel-storage.com/image-px46wBHS5ibvEIyes7FDk8EcZuE8NR.png", link: "https://datastudio.google.com/u/0/reporting/5efe70b9-c830-4f6f-8d4f-2c3b0e9ff5a2/page/p_fmw4hgzvrd", cat: "LSM" },
-            { name: "Test TRUExDTAC", img: "https://thiings-assets.com/i/7etFsGc0OVg2API6ge8pC0ooCrGzPe/1000.avif", link: "https://datastudio.google.com/u/0/reporting/96ec2c7c-6898-407f-8266-8ab7eedbf3f5/page/p_qo9l00u48d", cat: "P_Yui" },
-            { name: "UN/COMMON", img: "https://thiings-assets.com/i/7ndYiuteNFuD5A6YyKMnn6IX2uDkYX/1000.avif", link: "https://datastudio.google.com/reporting/b17adf65-513e-4c44-9e97-bf4d1c713eee", cat: "P_Yui" }
-       
+            { name: "Fried Food", img: "images/fried food.png", link: "https://lookerstudio.google.com/reporting/01d65115-314c-447e-81e8-c8e2af676a45", cat: "FSE" },
+            { name: "All Tea", img: "images/all tea.png", link: "https://lookerstudio.google.com/reporting/5211caf1-5913-4379-859c-0d2c5014187a", cat: "FSE" },
+            { name: "French Bread", img: "images/french bread.png", link: "https://lookerstudio.google.com/reporting/3f347c4f-6106-4cc9-be2a-84dab11d0772/page/p_fmw4hgzvrd", cat: "FSE" },
+            { name: "Gaggia", img: "images/gaggia.png", link: "https://lookerstudio.google.com/reporting/e679ba5d-e517-4464-b621-f2a2b2ced9cc", cat: "FSE" },
+            { name: "TMD Fried", img: "images/tmd fried.png", link: "https://datastudio.google.com/reporting/703f8615-5d20-4d31-940a-2ae8870b43bf", cat: "FSE" },
+            { name: "Go Pan", img: "images/go pan.png", link: "https://lookerstudio.google.com/reporting/f725f9ba-595c-4049-bc8d-46b605bbd286/page/p_02ibc9b58c", cat: "FSE" },
+            { name: "Uoriki", img: "images/uoriki.png", link: "https://lookerstudio.google.com/reporting/e4b5c380-9403-4e1c-852e-9c50debb1883/page/p_fmw4hgzvrd", cat: "FSE" },
+            { name: "Un/common", img: "images/un-common.png", link: "https://datastudio.google.com/reporting/b17adf65-513e-4c44-9e97-bf4d1c713eee", cat: "FSE" },
+            { name: "Drip Coffee", img: "images/drip coffee.png", link: "https://lookerstudio.google.com/reporting/448b7b2d-e14e-43c7-9888-283caf80ff7b", cat: "Inactive" },
+            { name: "All Zapp", img: "images/all zap.png", link: "https://lookerstudio.google.com/reporting/485f9072-6899-4698-a9e1-7abfd53e307b/page/p_fmw4hgzvrd", cat: "Inactive" },
+            { name: "Suki Cup", img: "images/sukicup.png", link: "https://lookerstudio.google.com/reporting/569ef9c7-d60c-4d22-855e-6b0299a4c942/page/p_fmw4hgzvrd", cat: "Inactive" },
+            { name: "Go Pizza", img: "images/go pizza.png", link: "https://lookerstudio.google.com/reporting/ebef5dec-9199-4461-91e5-dc4c034895f7/page/p_02ibc9b58c", cat: "Inactive" },
+            { name: "Thai Laos", img: "images/thailaos.png", link: "https://lookerstudio.google.com/u/0/reporting/4131dc0b-814c-4c6f-baa5-8b01d3bdfbce/page/tMQtF", cat: "LSM" },
+            { name: "GQ Easy", img: "images/gq easy.png", link: "https://lookerstudio.google.com/reporting/bf4d91e9-7971-4422-b866-b1b1a4566274", cat: "LSM" },
+            { name: "Hole Vault", img: "images/hole vault.png", link: "https://lookerstudio.google.com/reporting/150b8a3f-7ea0-4bab-9053-c734508b0d64", cat: "LSM" },
+            { name: "Full Shelf Oil", img: "images/full shelf oil.png", link: "https://lookerstudio.google.com/reporting/9420abbb-5f06-4bda-a224-6ab8a4b63955", cat: "LSM" },
+            { name: "Missing All Grocer All Care", img: "images/missing agc ac.png", link: "https://lookerstudio.google.com/reporting/6f22ff24-bcc7-4d4e-9b67-c1ba0d93b672", cat: "LSM" },
+            { name: "Store Tour", img: "images/storetour.png", link: "https://lookerstudio.google.com/reporting/252966f0-9153-4e35-9ed6-ba134ae984ad", cat: "LSM" },
+            { name: "Missing All Project", img: "images/missing all project.png", link: "https://lookerstudio.google.com/reporting/de4036b8-270f-4b2b-9665-b26fca19adfc", cat: "LSM" },
+            { name: "[UB] Opentype", img: "images/ub opentype.png", link: "https://lookerstudio.google.com/reporting/e286221c-59c8-4b7f-ad2f-8e925a0c7cf5", cat: "LSM" },
+            { name: "[CM] Cheese", img: "images/cm cheese.png", link: "https://lookerstudio.google.com/u/0/reporting/d81e0aa4-ab21-4797-ad66-4100d565da1b/page/p_fmw4hgzvrd", cat: "LSM" },
+            { name: "[RSL] Salad", img: "images/rsl salad.png", link: "https://lookerstudio.google.com/reporting/3b9d2ae9-725b-40b4-b529-cc891fb74332", cat: "LSM" },
+            { name: "Asian Delight", img: "images/asian delight.png", link: "https://datastudio.google.com/reporting/d503af74-d58d-4df2-80af-7dba0975e731", cat: "LSM" },
+            { name: "Cheese Premium", img: "images/cheese-premium.png", link: "https://datastudio.google.com/reporting/b25dc5d5-75eb-4e37-b4d9-16d2068c93c2", cat: "LSM" },
+            { name: "[CM] Cookie", img: "images/cm cookie.png", link: "https://datastudio.google.com/u/0/reporting/5efe70b9-c830-4f6f-8d4f-2c3b0e9ff5a2/page/p_fmw4hgzvrd", cat: "LSM" },
+            { name: "Choco Club", img: "images/chococlub.png", link: "https://datastudio.google.com/reporting/2c1ebbd5-9608-4d0c-bf43-a20d0b198ff1", cat: "MER" },
+            { name: "Adhoc PMA 33", img: "images/adhoc pma33.png", link: "https://datastudio.google.com/reporting/1b81024b-8657-4937-8016-4331188d1179", cat: "MER" },
+            { name: "Adhoc PMA 34", img: "images/adhoc pma 34.png", link: "https://datastudio.google.com/reporting/c9323d71-91f0-4141-98a4-30aee9df52f6", cat: "MER" },
+            { name: "Samyang", img: "images/samyang.png", link: "https://datastudio.google.com/reporting/9f935d9a-9258-46d0-aeee-de6ae8d2af64", cat: "MER" },
+            { name: "[UAT] Samyang", img: "images/uat samyang.png", link: "https://datastudio.google.com/reporting/0b593979-f62b-43a0-84b5-4d7a0ce1b03c", cat: "MER" },
+            { name: "Snackup \u0026 Choco", img: "images/snackup\u0026chococlub.png", link: "https://lookerstudio.google.com/reporting/a8c1ea56-c535-44c0-a96f-15865ba20648", cat: "Pending" },
+            { name: "Test True x Dtac", img: "images/test-truexdtac.png", link: "https://datastudio.google.com/u/0/reporting/96ec2c7c-6898-407f-8266-8ab7eedbf3f5/page/p_qo9l00u48d", cat: "Pending" },
+            { name: "All Care Pharmacy", img: "images/all care pharmacy.png", link: "https://lookerstudio.google.com/reporting/90b1245a-a10b-4608-ac20-a4dcf5ea6267", cat: "Project" },
+            { name: "All Care", img: "images/all care.png", link: "https://lookerstudio.google.com/reporting/7cb004e2-0eb4-4696-a621-b050426578dc/page/p_ssu0nzv2md", cat: "Project" },
+            { name: "All Select", img: "images/all select.png", link: "https://lookerstudio.google.com/reporting/f6724a5f-2eb1-407b-b824-b4ad9dac4503", cat: "Project" },
+            { name: "All Supreme", img: "images/all supreme.png", link: "https://lookerstudio.google.com/reporting/07f709ce-2733-413f-9052-e62da5a12280/page/p_jkas8ewjld", cat: "Project" },
+            { name: "Happy Pet", img: "images/happy pet.png", link: "https://lookerstudio.google.com/reporting/b9a4ed87-8c67-49a9-a4c6-57502a33d138/page/X0YfD", cat: "Project" },
+            { name: "Mom and Kids", img: "images/mom and kid.png", link: "https://lookerstudio.google.com/reporting/2146509c-c96a-4e7f-82cc-8d57f8225639", cat: "Project" },
+            { name: "Saving Link Pack", img: "images/saving link pack.png", link: "https://lookerstudio.google.com/reporting/30dec1be-2878-467e-a034-bd2351b9a571", cat: "Project" },
+            { name: "Side Project", img: "images/side project.png", link: "https://datastudio.google.com/reporting/d4cbbeff-1df8-4b5f-bead-8d67cc0a2d7e", cat: "Project" },
+            { name: "Toy Cloth", img: "images/toycloth.png", link: "https://datastudio.google.com/reporting/cfacad52-9e40-4d33-a4f4-e840538179f3", cat: "Special" },
+            { name: "LSM Sales", img: "images/lsm sales.png", link: "https://lookerstudio.google.com/reporting/1b10eb4a-41bc-4729-ad70-ac1d9eade6bb/page/p_b0245nd5kd", cat: "Tools" },
+            { name: "Searching", img: "images/searching.png", link: "https://lookerstudio.google.com/reporting/b22458d3-8f6c-4633-8c29-a461cde8abcf/page/g8eAF", cat: "Tools" },
+            { name: "Adhoc Missing", img: "images/adhoc missing.png", link: "https://lookerstudio.google.com/reporting/6cc0284d-39e5-4bf7-91b9-4ae0e810e416/page/p_i20dh0iomd", cat: "Tools" },
+            { name: "All Supreme Tools", img: "images/all supreme.png", link: "https://datastudio.google.com/reporting/91fb9614-8346-4e69-b705-d0de4fbbae0b", cat: "Tools" }
         ];
 
         let currentFilter = 'ALL';
@@ -395,13 +396,13 @@
             "Go Pan": "go-pan",
             "Go Pizza": "go-pizza",
             "Uoriki": "uoriki",
-            "ThaiLaos": "thai-laos",
+            "Thai Laos": "thai-laos",
             "GQ Easy": "gq-easy",
-            "หลุมข้าง Vault": "vault",
+            "Hole Vault": "vault",
             "Snackup & Choco": "snackup",
-            "ChocoClub": "chococlub",
-            "FullShelfOil": "fullshelfoil",
-            "Missing AGC AC": "missing-agc",
+            "Choco Club": "chococlub",
+            "Full Shelf Oil": "fullshelfoil",
+            "Missing All Grocer All Care": "missing-agc",
             "Store Tour": "store-tour",
             "Missing All Project": "missing-project",
             "[UB] Opentype": "ub-opentype",
@@ -412,16 +413,16 @@
             "All Select": "all-select",
             "All Supreme": "all-supreme",
             "Happy Pet": "happy-pet",
-            "Mom & Kids": "mom-kids",
-            "Saving/LinkPack": "linkpack",
-            "LSM_Sale": "lsm-sale",
+            "Mom and Kids": "mom-kids",
+            "Saving Link Pack": "linkpack",
+            "LSM Sales": "lsm-sale",
             "Searching": "searching",
             "Adhoc Missing": "adhoc-missing",
             "Adhoc PMA 33": "snackup",
             "Adhoc PMA 34": "all-tea",
             "Samyang": "snackup",
             "[UAT] Samyang": "chococlub",
-            "ToyCloth": "fullshelfoil",
+            "Toy Cloth": "fullshelfoil",
             "Asian Delight": "fullshelfoil",
             "Side Project": "fullshelfoil",
             "TMD Fried": "fullshelfoil",
@@ -449,13 +450,22 @@
         }
 
         function render() {
+            const categories = [...new Set(dashboards.map(d => d.cat))];
+            const cats = [
+                'ALL',
+                ...categories.filter(c => c !== 'Pending' && c !== 'Inactive'),
+                ...['Pending', 'Inactive'].filter(c => categories.includes(c))
+            ];
             const filtered = dashboards.filter(d => {
                 const matchesCategory = currentFilter === 'ALL' || d.cat === currentFilter;
                 const matchesSearch = !searchQuery || `${d.name} ${d.cat}`.toLowerCase().includes(searchQuery);
                 return matchesCategory && matchesSearch;
             });
+            const ordered = currentFilter === 'ALL'
+                ? [...filtered].sort((a, b) => cats.indexOf(a.cat) - cats.indexOf(b.cat))
+                : filtered;
             
-            document.getElementById('dashboardGrid').innerHTML = filtered.map((db, index) => `
+            document.getElementById('dashboardGrid').innerHTML = ordered.map((db, index) => `
                 <a href="${db.link}" target="_blank" class="keeper-card" data-motion="${motionMap[db.name] || 'drip-coffee'}" style="--card-index:${index}">
                     <div class="img-container">
                         <div class="icon-motion"><img src="${db.img}" alt="${db.name}"></div>
@@ -472,7 +482,6 @@
                 card.onmouseenter = () => scramble(tag, tag.dataset.name);
             });
 
-            const cats = ['ALL', ...new Set(dashboards.map(d => d.cat))];
             document.getElementById('filterContainer').innerHTML = cats.map(c => `
                 <div class="filter-item ${currentFilter === c ? 'active' : ''}" onclick="filterData('${c}')">
                     <div class="flex justify-between filter-text">
